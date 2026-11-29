@@ -38,7 +38,7 @@ function submitForm(payload) {
   var body = Object.keys(payload).map(function(k) {
     return k + ': ' + (payload[k] || '—');
   }).join('\n');
-  window.location.href = 'mailto:office@двэб.рф?subject=Заявка с сайта ДВЭБ&body=' + encodeURIComponent(body);
+  window.location.href = 'mailto:dveb-blg@mail.ru?subject=Заявка с сайта ДВЭБ&body=' + encodeURIComponent(body);
   return Promise.resolve();
 }
 
@@ -325,7 +325,7 @@ function submitForm(payload) {
     var sizeOk = true;
     files.forEach(function(f) { if (f.size > 30 * 1024 * 1024) sizeOk = false; });
     if (!sizeOk) {
-      alert('Из-за технических ограничений приём файлов размером более 30 МБ невозможен. Просим вас направить данные файлы отдельно на почту office@двэб.рф, либо указать в комментарии выше ссылку на облачное хранилище с данными файлами.');
+      alert('Из-за технических ограничений приём файлов размером более 30 МБ невозможен. Просим вас направить данные файлы отдельно на почту dveb-blg@mail.ru, либо указать в комментарии выше ссылку на облачное хранилище с данными файлами.');
       return;
     }
 
@@ -416,7 +416,7 @@ function submitForm(payload) {
           var body = Object.keys(payload).map(function(k) {
             return k + ': ' + (payload[k] || '—');
           }).join('\n');
-          mailLink.href = 'mailto:office@двэб.рф?subject=Заявление на инспекцию&body=' + encodeURIComponent(body);
+          mailLink.href = 'mailto:dveb-blg@mail.ru?subject=Заявление на инспекцию&body=' + encodeURIComponent(body);
         }
       }, 500);
 
@@ -468,7 +468,7 @@ function submitForm(payload) {
       fileTotal.style.display = 'block';
       fileTotal.className = hasError ? 'file-total error' : 'file-total';
       fileTotal.textContent = 'Всего файлов: ' + selectedFiles.length + ', размер: ' + formatSize(totalSize) +
-        (hasError ? ' — файлы больше 30 МБ принять нельзя: направьте их на office@двэб.рф или укажите ссылку на облако в комментарии к заявке' : '');
+        (hasError ? ' — файлы больше 30 МБ принять нельзя: направьте их на dveb-blg@mail.ru или укажите ссылку на облако в комментарии к заявке' : '');
     } else {
       fileTotal.style.display = 'none';
     }

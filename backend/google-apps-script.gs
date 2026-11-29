@@ -8,7 +8,7 @@
 
 // ===== НАСТРОЙКИ =====
 
-var NOTIFY_EMAIL = 'office@двэб.рф';
+var NOTIFY_EMAIL = 'dveb-blg@mail.ru';
 var TELEGRAM_BOT_TOKEN = '8634358159:AAFg_0QDArdbs6VBSX6WigK7duuqotfHHdk';
 var TELEGRAM_CHAT_ID = '8746448641';
 
@@ -26,18 +26,31 @@ function doPost(e) {
       return handleFileUpload(data);
     }
     
-    writeToSheet(data);
-    
     var pdfUrl = '';
+    
     try {
-      pdfUrl = createRequestPdf(data);
-    } catch (pdfErr) {
-      // PDF не критичен: таблица и уведомления важнее
-      Logger.log('PDF error: ' + pdfErr);
+      writeToSheet(data);
+    } catch (err) {
+      Logger.log('SHEET error: ' + err);
     }
     
-    sendEmail(data, pdfUrl);
-    sendTelegram(data, pdfUrl);
+    try {
+      pdfUrl = createRequestPdf(data);
+    } catch (err) {
+      Logger.log('PDF error: ' + err);
+    }
+    
+    try {
+      sendEmail(data, pdfUrl);
+    } catch (err) {
+      Logger.log('EMAIL error: ' + err);
+    }
+    
+    try {
+      sendTelegram(data, pdfUrl);
+    } catch (err) {
+      Logger.log('TELEGRAM error: ' + err);
+    }
     
     return ContentService
       .createTextOutput(JSON.stringify({ success: true }))
@@ -122,7 +135,6 @@ function sendEmail(data, pdfUrl) {
   ].filter(function(l){ return l !== ''; }).join('\n');
   
   GmailApp.sendEmail(NOTIFY_EMAIL, subject, body, {
-    from: 'office@двэб.рф',
     name: 'Сайт ДВЭБ'
   });
 }
@@ -393,4 +405,21 @@ function testDriveUpload() {
   };
   var result = handleFileUpload(data);
   Logger.log(result.getContent());
+}
+
+/**
+ * Тест генерации PDF-заявления (запускать вручную в редакторе)
+ */
+function testPdf() {
+  var url = createRequestPdf({
+    name: 'Тест Тестов',
+    organization: 'Тест ООО',
+    phone: '+7 999 123-45-67',
+    email: 'test@example.com',
+    inspectionType: 'Санитарно-эпидемиологическая экспертиза',
+    objectType: 'Проект СЗЗ',
+    formType: 'Тест',
+    message: 'Проверка PDF'
+  });
+  Logger.log('PDF: ' + url);
 }
